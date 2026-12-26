@@ -1,5 +1,39 @@
 # Hinweise für Claude
 
+## Überblick
+
+Domain `bestellliste`, Karte `custom:bestellliste-card`, Sensor `sensor.bestellliste_abgleich`.
+
+- Alle Bestellungen aus dem Postfach mit Summen nach Warengruppe, Person, Jahr und Shop, dazu Suche, Filter, Korrekturen.
+- Den Abgleich macht eine geplante Claude-Aufgabe (`docs/abgleich-vorlage.md`); der Knopf ⟳ startet sie sofort.
+- Abgleich mit den Buchungen aus peBs Kontoauszüge in der Karte.
+
+**Wichtig:** Die Bestellungen speichert nicht die Integration. Die Liste steht in der Kartenkonfiguration eines Dashboards,
+Korrekturen und Einstellungen in einem zweiten Dashboard als Datenspeicher.
+
+## Thema → Datei
+
+Zuerst hier nachsehen und nur die genannten Dateien öffnen. Pfade unter `custom_components/bestellliste/`; „Karte“ =
+`frontend/bestellliste-card.js`. „Einstieg“ sind Klassen und Funktionen
+zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick und Tabelle mitpflegen.
+
+| Thema | Dateien | Einstieg |
+| --- | --- | --- |
+| Abgleich starten, Status, Grenzen je Stunde/Tag | `kern.py`, `logik.py` | `_abgleich_starten`, `_routine_feuern`, `bremse`, `sensor_daten` |
+| Rückmeldung der Claude-Aufgabe | `kern.py` | `_lauf_fertig` |
+| Start-Schlüssel | `kern.py`, `logik.py`, `speicher.py` | `_schluessel_setzen`, `token_sauber`, `entschluesseln`, `json_schreiben` |
+| Liste für andere Integrationen lesen | `kern.py`, `logik.py` | `_bestellungen`, `karten_finden`, `zeilen_wirksam` |
+| peBs-Verbund | `kern.py`, `logik.py` | `_verbund_suchen`, `verbund_suchen` |
+| Sensor | `sensor.py` | `AbgleichSensor` |
+| Regeln der Claude-Aufgabe, Datenformat | `docs/abgleich-vorlage.md` |  |
+| Karte: Übersicht, Diagramm, Liste | Karte | `_overviewHtml`, `_pieHtml`, `_listHtml`, `_orderHtml` |
+| Karte: Filter und Summen | Karte | `_renderFilters`, `matches`, `aggregate` |
+| Karte: Bearbeiten und Speichern | Karte | `_editorHtml`, `_saveChanges`, `_mutateStore` |
+| Karte: Abgleich mit dem Konto | Karte | `_kontoAbgleich`, `_kontoZeile` |
+| Karte: Warengruppen, Personen | Karte | `WARENGRUPPEN`, `DEFAULT_PERSONS` |
+
+Ändert sich das Datenformat, Karte, `logik.py` (`zeilen_wirksam`) und `docs/abgleich-vorlage.md` zusammen anpassen.
+
 ## Versionsnummern und Releases
 
 - Jede Änderung an `custom_components/` bekommt eine neue Versionsnummer `x.y.z`: Fehlerbehebung → z, neue Funktion → y, große Umstellung → x.
