@@ -76,6 +76,12 @@ außer der Nutzer drückt „Als erstattet eintragen“.
 - Test mit erfundenen Daten: Node-Skript, das `normalize` und `BestelllisteCard.prototype._kontoAbgleich` mit einem
   Attrappen-Objekt aufruft (nicht im Repo); echte Bestellungen und Buchungen nur in Home Assistant prüfen.
 
+## Erklärungen in der Karte
+
+- Jede neue oder geänderte Funktion auch in den zugeklappten Erklärungen der Karte beschreiben – „Wichtig zu wissen“ (`_hilfeAllgemein`, im Kopf) und „So funktioniert's“ der Ansicht (`_hilfeAnsicht`, Übersicht bzw. Liste) –, damit man sie später nachlesen kann.
+- Auf jeder beteiligten Seite: Nutzt eine Funktion eine andere peBs-Integration (z. B. peBs Kontoauszüge über den Dienst `bestellliste.bestellungen`), auch dort in deren Karte erklären.
+- Baustein `_hilfe(key, titel, punkte, nachsatz)`: `<details class="pebs-hilfe" data-hilfe="…">`, leere Punkte fallen weg; Aufgeklapptes bleibt beim Neuzeichnen offen (`_hilfeOffen`). Eingebaut am 7.12.2026 (1.6.0).
+
 ## Dienst `bestellungen` für peBs Kontoauszüge (ab 1.12.0)
 
 - Nur Antwort (`NUR_ANTWORT`), liest nur: `kern._bestellungen` sucht die Karte (`_liste_finden`, `logik.karten_finden`)
