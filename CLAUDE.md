@@ -134,3 +134,21 @@ zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick un
   und Antwort davor. Erklärung zugeklappt in der Hilfe („Claude antworten (neu in 1.15)“). Abhaken durch Claude
   (`erledigen` → `<domain>.eintrag_erledigt`, peBs Assistent ab 1.68.0) gibt diese Karte nicht mit – ohne ändert sich
   nichts. Den Baustein in allen peBs-Karten gleich halten (Vorlage: eine aktuelle Karte, z. B. peBs Kontoauszüge).
+
+## Sofort-Start: Aufgabe mit API-Auslöser (Stand 14.12.2026)
+
+- Der Knopf ⟳ (`_abgleich_starten` → `_routine_feuern`) startet die Aufgabe, deren ID unter *Konfigurieren* steht
+  (`routine_id`), mit dem Start-Schlüssel. Ein Token gilt nur für genau eine Aufgabe – ID und Token müssen
+  zusammenpassen, sonst 401 („Start-Schlüssel abgelehnt“).
+- Aufgaben, die Claude im Chat angelegt hat (`create_trigger`, auch in Chat-Projekten), haben als Auslöser nur einen
+  Zeitplan, kein „+“ für API. Für den Knopf dann eine eigene Sofort-Aufgabe: claude.ai/code/routines → Neu →
+  „Manuell einrichten“, Auslöser API, ein Repository auswählen (ohne wird es wieder eine Chat-Aufgabe), Connectoren
+  Gmail und ha-mcp, Text wie die planmäßige Aufgabe. API-Auslöser und Token legt nur der Nutzer im Web an.
+- Beim Nutzer so eingerichtet (14.12.2026): „Bestellliste – nächtlicher Abgleich“ (Zeitplan 02:47, im Chat angelegt,
+  mit `update_trigger` änderbar) und „Bestellliste – Sofort abgleichen“ (API, im Web angelegt – nur der Nutzer kann sie
+  im Editor ändern); `routine_id` zeigt auf die Sofort-Aufgabe. Beide tragen den vollen Text nach
+  `docs/abgleich-vorlage.md` – ändert sich die Vorlage, beide Aufgaben anpassen. Der Editor schneidet über 20.000
+  Zeichen ohne Warnung ab: danach prüfen, ob „## 8. Abschluss“ am Ende steht.
+- README und Vorlage sind angepasst. Der Einrichtungsdialog (`translations/*.json`, Feld `token`) und die Hilfe in der
+  Karte (bei `ROUTINES_URL`) beschreiben noch nur „bestehende Aufgabe → Auslöser + → API“ – bei der nächsten Änderung
+  an Karte oder Dialog angleichen.

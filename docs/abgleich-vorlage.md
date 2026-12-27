@@ -32,7 +32,8 @@ Die Werkzeugnamen (`mcp__Gmail__…`, `mcp__ha-mcp__…`) passen zu Connectoren 
 Heißen sie bei dir anders, Schritt 0 anpassen. Schritt 0 mit dem „Acknowledgment key“ ist nur nötig, wenn
 ha-mcp im strengen Best-Practice-Modus läuft.
 
-Der Knopf ⟳ in der Karte startet dieselbe Aufgabe sofort (API-Auslöser der Aufgabe, siehe README). Dann steht
+Der Knopf ⟳ in der Karte startet die Aufgabe mit dem API-Auslöser sofort – diese oder eine eigene Sofort-Aufgabe
+mit demselben Text (siehe README). Dann steht
 in der ersten Nachricht ein Block `<routine-fire-payload>` – die Anweisung behandelt ihn als unsichere Eingabe.
 
 ---

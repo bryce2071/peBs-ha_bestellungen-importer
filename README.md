@@ -132,10 +132,17 @@ den Knopf aus), `quelle` (Adresse des eigenen Dashboards, Standard aus der Seite
    (Postfach, Dashboards, Personen-Regeln, was nicht in die Liste soll, eigene Abo-Anbieter).
 2. Die Aufgabe meldet sich am Ende jedes Laufs über `bestellliste.lauf_fertig` – daran sieht die Karte, dass
    der Abgleich fertig ist.
-3. **Für den Knopf ⟳:** in [claude.ai/code/routines](https://claude.ai/code/routines) die Aufgabe öffnen →
-   Stift (Bearbeiten) → *Add another trigger* → **API** → *Generate token*. Den Token (`sk-ant-…`, wird nur
-   einmal angezeigt) im Einrichtungsdialog der Integration oder in den Einstellungen der Karte eintragen,
-   die Aufgaben-ID (`trig_…`) unter *Konfigurieren*.
+3. **Für den Knopf ⟳** braucht es eine Aufgabe mit **API-Auslöser**: in
+   [claude.ai/code/routines](https://claude.ai/code/routines) die Aufgabe öffnen → Stift (Bearbeiten) → beim
+   Auslöser **+** → **API** → *Token generieren*. Gibt es dort kein „+“ (Aufgaben, die Claude im Chat angelegt hat,
+   kennen nur den Zeitplan), eine **eigene Sofort-Aufgabe** anlegen: *Neu* → *Manuell einrichten*, derselbe Text wie
+   in Schritt 1, Auslöser **API**, ein Repository auswählen (ohne Repository wird es eine Chat-Aufgabe ohne API) und
+   die Connectoren Gmail und ha-mcp. Die planmäßige Aufgabe läuft weiter wie bisher; ändert sich die Vorlage, den
+   Text in beiden Aufgaben ersetzen.
+4. Den Token (`sk-ant-…`, wird nur einmal angezeigt) im Einrichtungsdialog der Integration oder in den
+   Einstellungen der Karte eintragen, die Aufgaben-ID (`trig_…`) **der Aufgabe mit dem API-Auslöser** unter
+   *Konfigurieren* (die ganze Adresse einfügen geht auch). Token und ID müssen zur selben Aufgabe gehören – ein
+   Token gilt nur für seine Aufgabe.
 
 Die Routine-Schnittstelle von Claude ist als experimentell gekennzeichnet (`experimental-cc-routine-2026-04-01`)
 und kann sich ändern; der planmäßige Abgleich ist davon nicht betroffen.
