@@ -228,3 +228,17 @@ Das Repo ist öffentlich. Seit 6.12.2026 gilt (so für alle peBs-Repos festgeleg
   README stehen lassen.
 - Tests, Beispiele und Kommentare nur mit erfundenen Namen und Orten (z. B. „Musterstadt“): keine echten Namen,
   Adressen, Koordinaten, Kennzeichen, Vertrags- oder Versichertennummern, Zugangsdaten oder Messwerte.
+
+## KI direkt in Home Assistant? (geprüft am 6.12.2026, vorerst nicht)
+
+- Frage des Nutzers: Könnte der Abgleich statt als geplante Claude-Aufgabe direkt in Home Assistant mit einer
+  KI-Aufgabe (`ai_task.generate_data`) laufen?
+- Ergebnis: gut machbar. Gmail ist in Home Assistant schon per IMAP eingebunden (Integration `imap`); die Integration
+  könnte neue Bestellmails selbst holen, je Mail eine KI-Aufgabe mit festen Antwortfeldern (Shop, Bestellnummer,
+  Artikel, Menge, Preis, Warengruppe, Status) aufrufen und Doppelte, Statusänderungen und die 14-/21-Tage-Regel im
+  eigenen Code erledigen. Dafür müsste die Liste aus der Dashboard-Konfiguration (`custom:bestellliste-card`) in den
+  Speicher der Integration umziehen; der Knopf ⟳ bräuchte dann keinen Start-Schlüssel mehr.
+- Geschätzte Kosten mit OpenAI (Preise Stand 12/2026, etwa 300 Mails im Monat): unter 1 $ im Monat. Bestellmails
+  enthalten Name und Adresse – kein Gratis-Angebot nehmen, bei dem der Anbieter die Daten auswerten darf.
+- Entscheidung des Nutzers (6.12.2026): vorerst nicht, er will keine separaten Zahlungen. Der Abgleich bleibt die
+  geplante Claude-Aufgabe (siehe „Sofort-Start: Aufgabe mit API-Auslöser“).
