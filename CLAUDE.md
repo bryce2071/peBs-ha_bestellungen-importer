@@ -7,6 +7,8 @@ Domain `bestellliste`, Karte `custom:bestellliste-card`, Sensor `sensor.bestelll
 - Alle Bestellungen aus dem Postfach mit Summen nach Warengruppe, Person, Jahr und Shop, dazu Suche, Filter, Korrekturen.
 - Den Abgleich macht eine geplante Claude-Aufgabe (`docs/abgleich-vorlage.md`); der Knopf ⟳ startet sie sofort.
 - Abgleich mit den Buchungen aus peBs Kontoauszüge in der Karte.
+- Liefert die Liste an peBs Kontoauszüge (Dienst `bestellungen`, ab 1.12.0): Dort wird die Warengruppe zur Kategorie
+  der Amazon-Buchung.
 
 **Wichtig:** Die Bestellungen speichert nicht die Integration. Die Liste steht in der Kartenkonfiguration eines Dashboards,
 Korrekturen und Einstellungen in einem zweiten Dashboard als Datenspeicher.
@@ -22,7 +24,8 @@ zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick un
 | Abgleich starten, Status, Grenzen je Stunde/Tag | `kern.py`, `logik.py` | `_abgleich_starten`, `_routine_feuern`, `bremse`, `sensor_daten` |
 | Rückmeldung der Claude-Aufgabe | `kern.py` | `_lauf_fertig` |
 | Start-Schlüssel | `kern.py`, `logik.py`, `speicher.py` | `_schluessel_setzen`, `token_sauber`, `entschluesseln`, `json_schreiben` |
-| Liste für andere Integrationen lesen | `kern.py`, `logik.py` | `_bestellungen`, `karten_finden`, `zeilen_wirksam` |
+| Liste für andere Integrationen lesen (Dienst `bestellungen`, nutzt peBs Kontoauszüge) | `kern.py`, `logik.py` | `_bestellungen`, `karten_finden`, `zeilen_wirksam`, `zeilen_filtern` |
+| Weitere Amazon-Konten | `docs/abgleich-vorlage.md` | `<AMAZON_KONTEN>` |
 | peBs-Verbund | `kern.py`, `logik.py` | `_verbund_suchen`, `verbund_suchen` |
 | Sensor | `sensor.py` | `AbgleichSensor` |
 | Regeln der Claude-Aufgabe, Datenformat | `docs/abgleich-vorlage.md` |  |
@@ -44,6 +47,31 @@ zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick un
 - Nach dem Push auf `main` legt die Action „Release“ (`.github/workflows/release.yml`) Tag und GitHub-Release mit dieser Nummer an (ohne „v“, z. B. `1.4.0`). Die Commit-Texte seit dem letzten Release werden zu den Release-Notes, die Home Assistant im Update-Dialog zeigt – deshalb als Betreff „x.y.z: Was ist neu“ und darunter kurz auf Deutsch, was sich ändert.
 - Ohne neue Nummer gibt es kein Release, und der Marketplace in Home Assistant bietet kein Update an; die Action schlägt dann fehl. Tags und Releases nicht von Hand anlegen oder verschieben.
 - In Home Assistant installieren: warten, bis GitHub das Release in der Liste zeigt (`gh api repos/bryce2071/peBs-ha_orderlist/releases --jq '.[0].tag_name'` ergibt `x.y.z`; das dauert manchmal einige Minuten, vorher sieht es der Marketplace nicht), dann im Marketplace `update_information` und `download` für dieses Repo, danach Home Assistant neu starten.
+
+## Dienst `bestellungen` für peBs Kontoauszüge (ab 1.12.0)
+
+- Nur Antwort (`NUR_ANTWORT`), liest nur: `kern._bestellungen` sucht die Karte (`_liste_finden`, `logik.karten_finden`)
+  und gibt die Zeilen so zurück, wie die Karte sie zeigt – Korrekturen eingerechnet (`logik.zeilen_wirksam`, Feld
+  `korrigiert`), auf Wunsch nur ein `shop` bzw. `von`/`bis` (`logik.zeilen_filtern`). Antwort: `ok`, `quelle`
+  (Dashboard der Liste), `daten` (Dashboard der Korrekturen), `stand`, `anzahl`, `bestellungen`. Keine Mails, kein
+  Start-Schlüssel.
+- peBs Kontoauszüge ruft den Dienst vor jeder Auswertung und nach `lovelace_updated` dieser beiden Dashboards auf und
+  ordnet Amazon & Co. über Bestellnummer bzw. Betrag und Datum zu; die Warengruppe `g` wird dort zur Kategorie der
+  Buchung (Vorgaben in deren `bestellungen.WARENGRUPPEN_STANDARD`, eigene Zuordnung des Nutzers im Tab „Kategorien“).
+  Ändern sich Felder, die Antwort oder die Namen der Warengruppen (`WARENGRUPPEN` in der Karte), dort mitziehen – sonst
+  passt die Zuordnung Warengruppe → Kategorie nicht mehr.
+- Erklärung zugeklappt in der Hilfe der Karte: „Kategorien im Konto“.
+
+## Weitere Amazon-Konten (vorbereitet ab 1.12.0)
+
+- Bestellungen eines weiteren Amazon-Kontos kommen über Mails, die an das Postfach weitergeleitet werden: Die
+  Claude-Aufgabe trägt dann `s` = „Amazon (<Name>)“ ein, nach `<AMAZON_KONTEN>` in `docs/abgleich-vorlage.md`
+  (Empfängeradresse → Shop-Name). Weitergeleitete Bestellungen anderer übernimmt sie nur aus den dort eingetragenen
+  Konten. Jeder Shop mit „Amazon“ im Namen gilt in peBs Kontoauszüge als Amazon. Erklärung zugeklappt in der Hilfe:
+  „Zweites Amazon-Konto“.
+- Ältere Bestellungen eines solchen Kontos gibt es nur über dessen Datenexport bei Amazon („Meine Daten anfordern“,
+  Tabelle „Retail.OrderHistory“); daraus nur Bestellnummer, Datum, Artikel und Preis übernehmen.
+- Stand Dez 2026: vorbereitet, aber nicht eingerichtet – in der geplanten Aufgabe ist noch kein weiteres Konto eingetragen.
 
 ## Position halten (gemeinsamer Baustein)
 
