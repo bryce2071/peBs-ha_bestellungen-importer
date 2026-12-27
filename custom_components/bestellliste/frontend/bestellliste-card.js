@@ -46,7 +46,7 @@
  * (gleicher Betrag, bis 90 Tage danach) und zeigt, ob das Geld zurück ist, noch fehlt oder gar nicht abgebucht wurde.
  */
 (() => {
-  const VERSION = '1.15.2';
+  const VERSION = '1.16.0';
   const HERKUNFT = 'peBs Bestellliste';
   const inHA = () => !!document.querySelector('home-assistant');
   const TAG = 'bestellliste-card';
@@ -1439,6 +1439,16 @@
       .pebs-ak-laeuft::after, .pebs-ak-laeuft.pebs-ak-rund, .pebs-ak-ok .pebs-ak-ikon, .pebs-ak-fehler { animation:none; }
     }
   `;
+
+  // ------------------------------------------------------------------ Zeile „Zuletzt aktualisiert“ (gleich in allen peBs-Karten)
+  // Steht neben jedem Aktualisieren-Knopf: immer mit Datum und Uhrzeit, z. B. „Zuletzt aktualisiert: 27.12.2026, 17:13 Uhr“.
+  // zeit: ISO-Text, Millisekunden oder leer (dann „noch nie“). Reiner Text ohne HTML.
+  const pebsStand = (zeit) => {
+    const d = new Date(typeof zeit === "string" ? zeit.trim().replace(/^(\d{4}-\d{2}-\d{2}) (?=\d)/, "$1T") : zeit || NaN);
+    if (Number.isNaN(d.getTime())) return "Zuletzt aktualisiert: noch nie";
+    const z = (n) => String(n).padStart(2, "0");
+    return `Zuletzt aktualisiert: ${z(d.getDate())}.${z(d.getMonth() + 1)}.${d.getFullYear()}, ${z(d.getHours())}:${z(d.getMinutes())} Uhr`;
+  };
   // ------------------------------------------------------------------ Ende „Animierter Aktualisieren-Knopf“
 
   // ------------------------------------------------------------------ ✕ zum Leeren (gleich in allen peBs-Karten)
@@ -3429,8 +3439,8 @@
       if (!isSet(c.stand)) return '';
       const st = this._syncState();
       const l = st && st.a.letzter_lauf;
-      // Uhrzeit des letzten Abgleichs, wenn er die Daten von diesem Tag geschrieben hat
-      return `Stand ${date(c.stand)}${l && String(l).slice(0, 10) === String(c.stand).slice(0, 10) && hhmm(l) ? `, ${hhmm(l)}` : ''}`;
+      // Zeitpunkt des letzten Abgleichs; ist keiner bekannt, nur der Tag der Daten
+      return l ? pebsStand(l) : `Zuletzt aktualisiert: ${date(c.stand)}`;
     }
 
     _syncBtnHtml(canEdit) {
@@ -3806,6 +3816,7 @@
         '<b>Markieren und kopieren:</b> Texte und Zahlen lange antippen (Handy, Tablet) oder mit der Maus ziehen bzw. doppelt klicken – dann wie gewohnt kopieren. Solange etwas markiert ist, aktualisiert sich die Karte nicht, damit die Markierung bleibt; danach holt sie es nach.',
         '<b>Weitergeben und fragen:</b> Unter jeder aufgeklappten Bestellung und unter der Übersicht stehen <b>Kopieren</b>, <b>Teilen</b>, <b>Als Aufgabe</b> und <b>Claude fragen</b>. Kopiert und geteilt wird, was dort zu sehen ist; Teilen schickt es an eine App (in der Android-App von Home Assistant „Teilen mit …“, dort „Nur einmal“ wählen), Als Aufgabe öffnet das Formular von peBs Familienaufgaben vorausgefüllt (Tag #Einkaufen, z. B. „Beim Shop nach der Erstattung fragen“), Claude fragen schickt die Frage samt Text an den peBs Assistenten – die Antwort steht darunter. Unter der letzten Antwort von Claude steht <b>Antworten</b> (neu in 1.15): Das Feld öffnet sich genau dort, und Claude sieht beim Antworten seine Antwort davor.',
         '<b>✕ zum Leeren:</b> Steht in einem Such- oder Eingabefeld etwas, zeigt es rechts ein ✕ – in Suchfeldern immer, in den anderen Feldern, während du darin schreibst (am Rechner auch beim Darüberfahren). Ein Tipp darauf leert das Feld; ein Suchfeld leert sich, ohne dass die Tastatur aufgeht. Strg+Z holt den Text gleich danach zurück. Datum und Uhrzeit haben kein ✕.',
+        '<b>Zuletzt aktualisiert (neu in 1.16):</b> Beim ⟳ steht immer mit Datum und Uhrzeit, wann die Daten zuletzt geholt wurden. Drückst du darauf, dreht es sich, bis es fertig ist – danach steht dort die neue Zeit.',
         '<b>Abgleich ⟳:</b> Drückst du das ⟳ oben, dreht es sich mit pulsierendem Ring, solange der Abgleich mit Gmail läuft (meist ein paar Minuten) – auch, wenn er auf einem anderen Gerät gestartet wurde. Ist der hier gestartete Abgleich fertig, kurz ein grünes ✓, bei einem Fehler ein rotes ⚠ (Grund im Tooltip und in der Meldung).',
         '<b>Ansicht bleibt stehen (neu in 1.13):</b> Was du antippst, bleibt an seiner Stelle auf dem Bildschirm – auch wenn die Karte neu zeichnet oder kurz lädt. Verschwindet es (etwa weil es erledigt ist), rückt das Nächste an seinen Platz. Aufgeklapptes rollt nur so weit ins Bild, dass sein Anfang zu sehen ist – nie mehr von selbst ganz nach oben. Sobald du selbst rollst, hält die Karte nichts mehr fest.',
       ]);
