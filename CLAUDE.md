@@ -151,3 +151,17 @@ zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick un
   Zeichen ohne Warnung ab: danach prüfen, ob „## 8. Abschluss“ am Ende steht.
 - README, Vorlage, Einrichtungsdialog (`translations/*.json`, Felder `routine_id` und `token`) und die Hilfe „So
   bekommst du den Schlüssel“ in der Karte (`_syncSettingsHtml`) beschreiben beide Wege (ab 1.16.1).
+
+## Fragen an Claude als orange Zahl (ab 1.17.0, Regel für alle peBs-Karten mit „Claude fragen“)
+
+- Wunsch des Nutzers (27.12.2026): Alles, was er in Home Assistant in ein Claude-Feld eingibt, bekommt eine orange Zahl
+  und zählt in jedem Bereich mit, wo das geht – vom Absenden, bis die Antwort gesehen ist.
+- Der Baustein „Weitergeben“ (gleich in allen peBs-Karten, Stand peBs Assistent 1.97.0) schickt beim Fragen den Reiter
+  mit (`pebsReiter()` der Karte) und hat die Helfer `claudeAnzahl` (je Eintrag, Schlüssel wie bei
+  `PebsWeitergeben.knoepfe`), `claudeJeReiter` (Fragen ohne oder mit unbekanntem Reiter zählen beim angegebenen Reiter,
+  so ergeben die Reiter zusammen alle Fragen der Karte), `claudeZahl` (orange mit Sprechblase, `.pebs-claude-zahl`) und
+  `claudeNeu` (in `set hass`: neu zeichnen, wenn sich die Zahlen ändern). Daten: `sensor.pebs_assistent_in_arbeit`,
+  Attribute `claude_schluessel` und `claude_reiter`. peBs Menü-Zahlen färbt die Zahl grau, wenn „Fragen an Claude“ der
+  Karte nicht mitzählt.
+- Hier: keine Reiter – Zahl an jeder Bestellung (`bestellung:<key>` im Kopf `.o-title`), `set hass` zeichnet bei `claudeNeu` neu. Hilfe: Punkt in den Erklärungen.
+- Neue Einträge mit „Claude fragen“ bekommen die Zahl ebenso, neue Bereiche die Summe ihrer Einträge.
