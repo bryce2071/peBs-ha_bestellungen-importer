@@ -10,8 +10,8 @@
           "plan": "Uhrzeit des planmäßigen Laufs"
         },
         "data_description": {
-          "routine_id": "Steht in der Adresse der Aufgabe auf {routinen} (…/routines/trig_…). Die ganze Adresse einfügen geht auch.",
-          "token": "Beginnt mit sk-ant-. In {routinen} die Aufgabe öffnen → Bearbeiten → „Add another trigger“ → API → „Generate token“. Wird nur einmal angezeigt; geht auch später in den Einstellungen der Karte.",
+          "routine_id": "Die Aufgabe mit API-Auslöser – ihre ID steht in der Adresse auf {routinen} (…/routines/trig_…). Die ganze Adresse einfügen geht auch.",
+          "token": "Beginnt mit sk-ant-. In {routinen} die Aufgabe öffnen → Bearbeiten → beim Auslöser + → API → „Token generieren“. Hat die Aufgabe nur einen Zeitplan (im Chat angelegt), eine eigene Sofort-Aufgabe mit API-Auslöser anlegen und deren ID oben eintragen – ein Token gilt nur für seine Aufgabe. Wird nur einmal angezeigt; geht auch später in den Einstellungen der Karte.",
           "plan": "Nur zur Anzeige in der Karte, z. B. 02:47."
         }
       }
@@ -41,8 +41,8 @@
           "laufzeit_min": "Ein Lauf gilt so lange als laufend"
         },
         "data_description": {
-          "routine_id": "Steht in der Adresse der Aufgabe auf {routinen} (…/routines/trig_…).",
-          "token": "Beginnt mit sk-ant- (API-Token der Aufgabe).",
+          "routine_id": "Die Aufgabe mit API-Auslöser (bei Bedarf eine eigene Sofort-Aufgabe) – ihre ID steht in der Adresse auf {routinen} (…/routines/trig_…). Die ganze Adresse einfügen geht auch.",
+          "token": "Beginnt mit sk-ant- (API-Token genau der Aufgabe oben – ein Token gilt nur für seine Aufgabe).",
           "token_entfernen": "Danach läuft der Abgleich nur noch planmäßig.",
           "plan": "Nur zur Anzeige in der Karte, z. B. 02:47.",
           "max_stunde": "Bremse für den Knopf ⟳ (die Schnittstelle erlaubt 30 Starts pro Stunde).",

@@ -149,6 +149,5 @@ zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick un
   im Editor ändern); `routine_id` zeigt auf die Sofort-Aufgabe. Beide tragen den vollen Text nach
   `docs/abgleich-vorlage.md` – ändert sich die Vorlage, beide Aufgaben anpassen. Der Editor schneidet über 20.000
   Zeichen ohne Warnung ab: danach prüfen, ob „## 8. Abschluss“ am Ende steht.
-- README und Vorlage sind angepasst. Der Einrichtungsdialog (`translations/*.json`, Feld `token`) und die Hilfe in der
-  Karte (bei `ROUTINES_URL`) beschreiben noch nur „bestehende Aufgabe → Auslöser + → API“ – bei der nächsten Änderung
-  an Karte oder Dialog angleichen.
+- README, Vorlage, Einrichtungsdialog (`translations/*.json`, Felder `routine_id` und `token`) und die Hilfe „So
+  bekommst du den Schlüssel“ in der Karte (`_syncSettingsHtml`) beschreiben beide Wege (ab 1.16.1).

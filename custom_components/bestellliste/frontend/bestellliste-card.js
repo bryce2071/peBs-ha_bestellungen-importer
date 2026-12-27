@@ -46,7 +46,7 @@
  * (gleicher Betrag, bis 90 Tage danach) und zeigt, ob das Geld zurück ist, noch fehlt oder gar nicht abgebucht wurde.
  */
 (() => {
-  const VERSION = '1.16.0';
+  const VERSION = '1.16.1';
   const HERKUNFT = 'peBs Bestellliste';
   const inHA = () => !!document.querySelector('home-assistant');
   const TAG = 'bestellliste-card';
@@ -3740,9 +3740,10 @@
         <label class="field"><span class="f-label">${key ? 'Neuen Start-Schlüssel eintragen (ersetzt den bisherigen)' : 'Start-Schlüssel (API-Token der geplanten Aufgabe)'}</span>
           <input type="text" class="secret" data-set="token" value="${esc(this._settings.token || '')}" placeholder="sk-ant-oat01-…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true"></label>
         <details class="howto"${key ? '' : ' open'}><summary>So bekommst du den Schlüssel</summary><ol>
-          <li><a href="${ROUTINES_URL}" target="_blank" rel="noopener noreferrer">claude.ai/code/routines</a> öffnen (am einfachsten am Computer) und deine geplante Aufgabe für den Abgleich anklicken.</li>
-          <li>Stift-Symbol (Bearbeiten) → bei den Auslösern „Add another trigger“ → <b>API</b>.</li>
-          <li>„Generate token“ → den Token (beginnt mit sk-ant-) kopieren, hier einfügen und <b>Speichern</b>. Er wird nur einmal angezeigt; ein neu erzeugter macht den alten ungültig.</li>
+          <li><a href="${ROUTINES_URL}" target="_blank" rel="noopener noreferrer">claude.ai/code/routines</a> öffnen (am einfachsten am Computer), deine geplante Aufgabe für den Abgleich anklicken → Stift-Symbol (Bearbeiten).</li>
+          <li>Gibt es bei den Auslösern ein <b>+</b> mit <b>API</b>: auswählen. Gibt es nur den Zeitplan (Aufgaben, die Claude im Chat angelegt hat), eine <b>eigene Sofort-Aufgabe</b> anlegen: <b>Neu</b> → „Manuell einrichten“, derselbe Text wie in der geplanten Aufgabe, Auslöser <b>API</b>, ein Repository auswählen, Connectoren Gmail und ha-mcp. Die geplante Aufgabe läuft weiter wie bisher; ändert sich ihr Text, ihn in beiden Aufgaben ersetzen.</li>
+          <li>„Token generieren“ → den Token (beginnt mit sk-ant-) kopieren, hier einfügen und <b>Speichern</b>. Er wird nur einmal angezeigt; ein neu erzeugter macht den alten ungültig.</li>${this._svcZiel('abgleich_starten')[0] === 'bestellliste' ? `
+          <li>Bei einer eigenen Sofort-Aufgabe deren Adresse (…/routines/trig_…) unter Einstellungen → Geräte &amp; Dienste → peBs Bestellliste → Konfigurieren als Aufgaben-ID eintragen. Token und Aufgaben-ID müssen zur selben Aufgabe gehören – ein Token gilt nur für die Aufgabe, bei der er erzeugt wurde (neu in 1.16.1).</li>` : ''}
         </ol>Der Schlüssel geht verschlüsselt an Home Assistant und liegt nur dort in einer geschützten Datei – nicht im Verlauf, nicht im Sensor, nicht in dieser Liste.${this._svcZiel('abgleich_starten')[0] === 'bestellliste' ? ' Eintragen geht auch unter Einstellungen → Geräte &amp; Dienste → Bestellliste → Konfigurieren.' : ''}</details>`;
     }
 

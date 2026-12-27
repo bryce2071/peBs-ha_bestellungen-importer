@@ -10,8 +10,8 @@
           "plan": "Time of the scheduled run"
         },
         "data_description": {
-          "routine_id": "Part of the task's address on {routinen} (…/routines/trig_…). Pasting the whole address works too.",
-          "token": "Starts with sk-ant-. In {routinen} open the task → Edit → “Add another trigger” → API → “Generate token”. Shown only once; can also be entered later in the card settings.",
+          "routine_id": "The task with an API trigger – its ID is part of the address on {routinen} (…/routines/trig_…). Pasting the whole address works too.",
+          "token": "Starts with sk-ant-. In {routinen} open the task → Edit → trigger + → API → “Generate token”. If the task only has a schedule (created in chat), create a separate instant task with an API trigger and enter its ID above – a token only works for its own task. Shown only once; can also be entered later in the card settings.",
           "plan": "Display only, e.g. 02:47."
         }
       }
@@ -41,8 +41,8 @@
           "laufzeit_min": "A run counts as running for"
         },
         "data_description": {
-          "routine_id": "Part of the task's address on {routinen} (…/routines/trig_…).",
-          "token": "Starts with sk-ant- (API token of the task).",
+          "routine_id": "The task with an API trigger (a separate instant task if needed) – its ID is part of the address on {routinen} (…/routines/trig_…). Pasting the whole address works too.",
+          "token": "Starts with sk-ant- (API token of exactly the task above – a token only works for its own task).",
           "token_entfernen": "Afterwards the sync only runs on schedule.",
           "plan": "Display only, e.g. 02:47.",
           "max_stunde": "Limit for the ⟳ button (the API allows 30 starts per hour).",
