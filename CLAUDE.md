@@ -49,6 +49,33 @@ zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick un
 - Ohne neue Nummer gibt es kein Release, und der Marketplace in Home Assistant bietet kein Update an; die Action schlägt dann fehl. Tags und Releases nicht von Hand anlegen oder verschieben.
 - In Home Assistant installieren: warten, bis GitHub das Release in der Liste zeigt (`gh api repos/bryce2071/peBs-ha_orderlist/releases --jq '.[0].tag_name'` ergibt `x.y.z`; das dauert manchmal einige Minuten, vorher sieht es der Marketplace nicht), dann im Marketplace `update_information` und `download` für dieses Repo, danach Home Assistant neu starten.
 
+## Abgleich mit dem Konto (ab 1.5.0, nur Karte)
+
+Gebaut am 7.12.2026 (1.5.0–1.5.2): Prüft, ob bei Stornos und Rücksendungen das Geld zurückkam. Nichts wird gespeichert,
+außer der Nutzer drückt „Als erstattet eintragen“.
+
+- `_kontoLaden`: nur wenn `pebs_kontoauszuege.buchungen` da ist. Holt je Shop-Suchwort (`shopWorte`: erstes
+  aussagekräftiges Wort des Shopnamens, Amazon auch „amzn“) die Buchungen ohne Umbuchungen ab Bestelldatum −5 Tage,
+  höchstens 18 Monate zurück, dazu `daten` → `kennzahlen` (`von`, `stand`). Höchstens alle 15 Minuten, sofort nach
+  einem neuen Import (Zustand von `sensor.pebs_kontoauszuege_letzter_import`, `KONTO_IMPORT`).
+- Relevant (`kontoRelevant`): Positionen mit Preis und Bestelldatum, die storniert, zurückgeschickt, reklamiert oder
+  schon als erstattet eingetragen sind.
+- `_kontoAbgleich`: Gutschrift gleichen Betrags (±2 ct) vom Storno-/Rücksendetag −7 bis +90 Tage (nicht vor der
+  Bestellung), sonst eine Gutschrift für die Summe mehrerer offener Positionen derselben Bestellung (±5 ct).
+  Bestellnummer im Buchungstext (Amazon-Format `\d{3}-\d{7}-\d{7}`): gleiche Nummer geht vor, eine andere Nummer heißt
+  andere Bestellung (`nrPasst`). Der Händler passt nur, wenn ein Wort mit dem Suchwort beginnt (`shopPasst`),
+  zusammengeschrieben („mediamarkt“ ↔ „Media Markt“) nur bei Suchwörtern ab 7 Zeichen.
+- Ergebnis `r._konto.art`: `gefunden` (Knopf „Als erstattet eintragen“ → `e`, `eb` über `_saveChanges`, bei einer
+  Sammelgutschrift für alle Positionen), `fehlt` (Bezahlung auf einem erfassten Konto zu sehen, nach 14 Tagen bis zum
+  Stand der Kontoauszüge keine Gutschrift), `wartet`, `unbezahlt` (Storno ohne Abbuchung), `unsichtbar` (Bezahlung
+  nicht auf den erfassten Konten – andere Karte oder Gutschein), `nicht_gesehen` (als erstattet eingetragen, Gutschrift
+  nicht gefunden), `reklamation` (nur reklamiert: Ersatz statt Erstattung ist in Ordnung).
+- Anzeige: Zeile `.i-konto` an der Position (`_kontoZeile`), Chip an der Bestellung (`kontoChip`), Filter
+  `konto_fehlt` („Erstattung fehlt laut Konto“) und `konto_da` („Erstattung auf dem Konto, nicht eingetragen“),
+  Kachel „Fehlt laut Konto“ in der Übersicht; erklärt in der Hilfe der Karte und im README („Abgleich mit dem Konto“).
+- Test mit erfundenen Daten: Node-Skript, das `normalize` und `BestelllisteCard.prototype._kontoAbgleich` mit einem
+  Attrappen-Objekt aufruft (nicht im Repo); echte Bestellungen und Buchungen nur in Home Assistant prüfen.
+
 ## Dienst `bestellungen` für peBs Kontoauszüge (ab 1.12.0)
 
 - Nur Antwort (`NUR_ANTWORT`), liest nur: `kern._bestellungen` sucht die Karte (`_liste_finden`, `logik.karten_finden`)
