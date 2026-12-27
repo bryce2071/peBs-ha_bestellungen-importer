@@ -68,3 +68,8 @@ zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick un
 - Karte: gemeinsamer Baustein `PebsVerbund` (gleich in allen peBs-Karten, nach „Weitergeben“) in aufgeklappten
   Bestellungen mit Nummer (`.o-verbund`, Bezug `bestellnr:<Nr>`). Sprung `?pebs_suche=<Nummer>` (`_sprungLesen`, auch
   bei `location-changed`): Liste mit dieser Suche, Filter leer, `PebsPosition.zeigen(…, { oben: true })`.
+
+## Weitere zeigen: Ansicht bleibt stehen (ab 1.15.2)
+
+- Jeder Knopf, der Zeilen nachlädt („Weitere zeigen“, „Alle … zeigen“), bekommt das Attribut `data-pebs-weiter` (bei
+  Umschaltern nur zugeklappt). `PebsPosition` hält dann fest, was über dem Knopf steht; die neuen Zeilen wachsen nach unten.
