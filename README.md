@@ -25,7 +25,7 @@ its API trigger. German user interface.*
   Geräten und bleiben erhalten, wenn neue Bestellungen dazukommen.
 - **Knopf ⟳ „Jetzt abgleichen“:** startet die geplante Claude-Aufgabe sofort, zeigt, dass sie läuft, und
   lädt die Liste danach von selbst neu – mit Ergebnis („2 neue Bestellungen, 4 Statusänderungen“).
-- **Abgleich mit dem Konto** (wenn die Integration [peBs Kontoauszüge](https://github.com/bryce2071/peBs-kontoauszuege)
+- **Abgleich mit dem Konto** (wenn die Integration [peBs Kontoauszüge](https://github.com/bryce2071/peBs-ha-kontoauszuege)
   installiert ist): Bei stornierten, zurückgeschickten und reklamierten Positionen sucht die Karte die
   Gutschrift des Shops auf dem Konto – gleicher Betrag (oder die Summe mehrerer Positionen einer Bestellung),
   bis 90 Tage nach Storno bzw. Rücksendung. Steht die Bestellnummer im Buchungstext (Amazon-Lastschriften), zählt nur
@@ -35,7 +35,7 @@ its API trigger. German user interface.*
   abgebucht – keine Erstattung nötig“. Dazu die Filter **„Erstattung fehlt laut Konto“** und **„Erstattung
   auf dem Konto, nicht eingetragen“** und die Kachel „Fehlt laut Konto“. Die Karte fragt nur Buchungen der
   betroffenen Shops ab (Dienst `pebs_kontoauszuege.buchungen`, ohne Umbuchungen) und speichert davon nichts.
-- **Kategorien im Konto** (mit [peBs Kontoauszüge](https://github.com/bryce2071/peBs-kontoauszuege) ab 1.14):
+- **Kategorien im Konto** (mit [peBs Kontoauszüge](https://github.com/bryce2071/peBs-ha-kontoauszuege) ab 1.14):
   Die Kontoauszüge lesen die Zeilen dieser Liste über den Dienst `bestellliste.bestellungen` und ordnen
   Amazon-Abbuchungen und -Erstattungen über die Bestellnummer im Verwendungszweck bzw. über Betrag und Datum der
   passenden Bestellung zu. Die Buchung bekommt die Kategorie ihrer Warengruppe – Finanzguru kennt bei Amazon nur
