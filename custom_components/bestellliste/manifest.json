@@ -4,11 +4,11 @@
   "codeowners": ["@bryce2071"],
   "config_flow": true,
   "dependencies": ["frontend", "http"],
-  "documentation": "https://github.com/bryce2071/peBs-ha_orderlist",
+  "documentation": "https://github.com/bryce2071/peBs-ha_bestellungen-importer",
   "integration_type": "service",
   "iot_class": "cloud_push",
-  "issue_tracker": "https://github.com/bryce2071/peBs-ha_orderlist/issues",
+  "issue_tracker": "https://github.com/bryce2071/peBs-ha_bestellungen-importer/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.17.1"
+  "version": "1.17.2"
 }

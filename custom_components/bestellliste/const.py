@@ -5,7 +5,7 @@ from __future__ import annotations
 DOMAIN = "bestellliste"
 NAME = "Bestellliste"
 GERAET = "Bestellliste"
-VERSION = "1.17.1"
+VERSION = "1.17.2"
 
 # Daten: <config>/bestellliste/ (wie in der früheren Pyscript-Fassung)
 ORDNER = "bestellliste"
@@ -57,7 +57,7 @@ DIENSTE = (
     "bestellungen",
     "verbund_suchen",
 )
-# peBs-Verbund (ab 1.14.0): Zentrale im peBs Assistenten (docs/verbund.md im Repo peBs-Assistent) – Bestellungen zu
+# peBs-Verbund (ab 1.14.0): Zentrale im peBs Assistenten (docs/verbund.md im Repo peBs-ha-assistent) – Bestellungen zu
 # Bezügen anderer Integrationen (bestellnr:…), z. B. unter einem Hinweis in peBs Kontoauszüge
 VERBUND_NAME = "peBs Bestellliste"
 VERBUND_KARTE = "custom:bestellliste-card"
