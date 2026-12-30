@@ -46,7 +46,7 @@
  * (gleicher Betrag, bis 90 Tage danach) und zeigt, ob das Geld zurück ist, noch fehlt oder gar nicht abgebucht wurde.
  */
 (() => {
-  const VERSION = '1.18.0';
+  const VERSION = '1.19.0';
   const HERKUNFT = 'peBs Bestellliste';
   const inHA = () => !!document.querySelector('home-assistant');
   const TAG = 'bestellliste-card';
@@ -373,7 +373,7 @@
   const CSS = `
     :host { display: block; }
     ha-card { overflow: hidden; }
-    .wrap { container-type: inline-size; box-sizing: border-box; max-width: 1100px; margin: 0 auto; padding: 16px; color: var(--primary-text-color);
+    .wrap { container-type: inline-size; box-sizing: border-box; padding: 16px; color: var(--primary-text-color);
       --pc-1: #2a78d6; --pc-2: #eb6834; --pc-3: #1baf7a; --pc-4: #eda100; --pc-5: #e87ba4; --pc-6: #008300; --pc-7: #6250d6; --pc-8: #e34948; --pc-none: #d3d1c9; }
     .wrap.dark { --pc-1: #3987e5; --pc-2: #d95926; --pc-3: #199e70; --pc-4: #c98500; --pc-5: #d55181; --pc-6: #0ca30c; --pc-7: #9085e9; --pc-8: #e66767; --pc-none: #44443f; }
     .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
@@ -3950,6 +3950,7 @@
         '<b>Speichern</b> (Bearbeiten, Einstellungen): Der Knopf blinkt „Wird gespeichert …“. Danach schließt sich das Feld und oben steht „Gespeichert“ – klappt es nicht, bleibt es offen, der Knopf zeigt rot „✗ Nicht gespeichert“ und der Grund steht darunter bzw. oben.',
         '<b>Markieren und kopieren:</b> Texte und Zahlen lange antippen (Handy, Tablet) oder mit der Maus ziehen bzw. doppelt klicken – dann wie gewohnt kopieren. Solange etwas markiert ist, aktualisiert sich die Karte nicht, damit die Markierung bleibt; danach holt sie es nach.',
         '<b>Weitergeben und fragen:</b> Unter jeder aufgeklappten Bestellung und unter der Übersicht stehen <b>Kopieren</b>, <b>Teilen</b>, <b>Als Aufgabe</b> und <b>Claude fragen</b>. Kopiert und geteilt wird, was dort zu sehen ist; Teilen schickt es an eine App (in der Android-App von Home Assistant „Teilen mit …“, dort „Nur einmal“ wählen), Als Aufgabe öffnet das Formular von peBs Familienaufgaben vorausgefüllt (Tag #Einkaufen, z. B. „Beim Shop nach der Erstattung fragen“), Claude fragen schickt die Frage samt Text an den peBs Assistenten – die Antwort steht darunter. Unter der letzten Antwort von Claude steht <b>Antworten</b> (neu in 1.15): Das Feld öffnet sich genau dort, und Claude sieht beim Antworten seine Antwort davor.',
+        '<b>Volle Breite (neu in 1.19):</b> Die Karte nutzt immer die ganze Breite des Fensters – am Handy, am Tablet und am Rechner. Sie ist nicht mehr auf eine feste Breite begrenzt und steht nicht mehr schmal in der Mitte.',
         '<b>Auswahllisten von A bis Z (neu in 1.18):</b> Auswahllisten mit Namen – zum Beispiel Personen, Kategorien, Konten oder Gruppen – sind alphabetisch sortiert, ebenso die Vorschläge, die beim Tippen in einem Feld erscheinen. Umlaute stehen bei ihrem Grundbuchstaben (Ä bei A), Groß- und Kleinschreibung spielt keine Rolle. Einträge wie „alle“, „automatisch“ oder „bitte wählen“ bleiben oben, ein Eintrag zum Neuanlegen bleibt unten. Listen mit eigener Reihenfolge – Zeiträume, Jahre, Sortierung, Zustand, Einheiten – bleiben, wie sie sind.',
         '<b>✕ zum Leeren:</b> Steht in einem Such- oder Eingabefeld etwas, zeigt es rechts ein ✕ – in Suchfeldern immer, in den anderen Feldern, während du darin schreibst (am Rechner auch beim Darüberfahren). Ein Tipp darauf leert das Feld; ein Suchfeld leert sich, ohne dass die Tastatur aufgeht. Strg+Z holt den Text gleich danach zurück. Datum und Uhrzeit haben kein ✕.',
         '<b>Fragen an Claude als orange Zahl (neu in 1.17):</b> Hast du über „Claude fragen“ etwas gefragt, steht eine orange Zahl mit Sprechblase an der Bestellung und am Knopf „Claude fragen“ – genauso links im Menü und oben am Tab. Sie zählt vom Absenden, bis du die Antwort gesehen hast (Bestellung aufklappen). Grau ist sie, wenn „Fragen an Claude“ im Balken über der Karte nicht mitzählt.',
